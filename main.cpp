@@ -8,11 +8,11 @@
 using namespace std;
 namespace fs = std::filesystem;
 
-void print_title(string title);
+void print_title(const string &title);
 void get_questions(vector<string> *questions);
 void get_question_name(string *question_name, vector<string> *questions);
-void read_file_data(const string &file_path, vector<vector<string>> *data);
-void get_inputs_outputs(const string &question_folder_path, vector<vector<string>> *inputs, vector<vector<string>> *outputs);
+void read_file_data(const string &file_path, vector<string> *data);
+void get_inputs_outputs(const string &question_folder_path, vector<string> *inputs, vector<string> *outputs);
 
 const string QUESTIONS_PATH = "./questions/";
 const string PROGRAM_NAME = "program.cpp";
@@ -26,35 +26,13 @@ int main(void) {
 	get_question_name(&question_name, &questions);
 	const string QUESTION_FOLDER_PATH = QUESTIONS_PATH + question_name;
 
-	vector<vector<string>> inputs, outputs;
+	vector<string> inputs, outputs;
 	get_inputs_outputs(QUESTION_FOLDER_PATH, &inputs, &outputs);
-
-	cout << "Hello, world!\n";
-
-	cout << "Inputs: \n";
-	for (int i = 0; i < inputs.size(); i++) {
-		vector<string> line_data = inputs.at(i);
-		cout << "[";
-		for (int j = 0; j < line_data.size(); j++) {
-			cout << line_data.at(j) << " ";
-		}
-		cout << "]\n";
-	}
-
-	cout << "Outputs: \n";
-	for (int i = 0; i < outputs.size(); i++) {
-		vector<string> line_data = outputs.at(i);
-		cout << "[";
-		for (int j = 0; j < line_data.size(); j++) {
-			cout << line_data.at(j) << " ";
-		}
-		cout << "]\n";
-	}
 
 	return 0;
 }
 
-void print_title(string title) {
+void print_title(const string &title) {
 	cout << "--------------------\n" << title << '\n';
 }
 
@@ -86,49 +64,46 @@ void get_question_name(string* question_name, vector<string> *questions) {
 	}
 }
 
-void read_file_data(const string& file_path, vector<vector<string>> *data) {
+void read_file_data(const string& file_path, vector<string> *data) {
 	ifstream file(file_path);
 	if (!file) {
 		cerr << "Unable to open file with path " << file_path << '\n';
 		return;
 	}
 
-	string line;
+	string line, current_content;
+	bool inside_brackets = false;
+
 	while (getline(file, line)) {
-		int opening_bracket = line.find('[');
-		int closing_bracket = line.find(']');
-
-		if (opening_bracket == string::npos || closing_bracket == string::npos) {
-			return;
-		}
-
-		vector<string> line_data;
-
-		// Start at once since character 0 is [
-		int left_ptr = 1;
-
-		// Although last character is ], include it
-		// so we can include everything up to it as
-		// another substring in line_data.
-		for (int i = 1; i < line.length(); i++) {
-			char c = line.at(i);
-
-			// FIXME trim all spaces!
-			if (c == ',' || i == line.length() - 1) {
-				int length = i - left_ptr;
-				if (length <= 0)
-					cerr << "Malformed input in file " << file_path << '\n';
+		for (char c : line) {
+			if (c == '[') {
+				if (inside_brackets)
+					throw runtime_error("Malformed input: Nested '[' found in file " + file_path);
 				
-				line_data.push_back(line.substr(left_ptr, length));
-				left_ptr = i + 1;
+				inside_brackets = true;
+				current_content.clear();
+			} else if (c == ']') { 
+				if (!inside_brackets)
+					throw runtime_error("Malformed input: Unexpected ']' found in file " + file_path);
+
+				inside_brackets = false;
+				data->push_back(current_content);
+			} else if (inside_brackets) {
+				current_content += c;
 			}
 		}
 
-		data->push_back(line_data);
+		if (inside_brackets) {
+			current_content += '\n';
+		}
+	}
+
+	if (inside_brackets) {
+		throw runtime_error("Malformed input: Unclosed '[' in file " + file_path);
 	}
 }
 
-void get_inputs_outputs(const string &question_folder_path, vector<vector<string>> *inputs, vector<vector<string>> *outputs) {
+void get_inputs_outputs(const string &question_folder_path, vector<string> *inputs, vector<string> *outputs) {
 	// FIXME check if the files exist
 	read_file_data(question_folder_path + "/inputs.txt", inputs);
 	read_file_data(question_folder_path + "/outputs.txt", outputs);
