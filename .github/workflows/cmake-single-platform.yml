@@ -19,7 +19,7 @@ jobs:
         submodules: true  # Automatically handles token for access if needed
 
     - name: Setup Environment
-      run: cp ${{github.workspace}}/resources ${{github.workspace}}/build/resources && cd ${{github.workspace}}/build/resources && ls -al
+      run: cp -r ${{github.workspace}}/resources ${{github.workspace}}/build/resources
 
     - name: Git Submodule Update
       run: |
