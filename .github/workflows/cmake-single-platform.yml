@@ -18,19 +18,19 @@ jobs:
       with:
         submodules: true  # Automatically handles token for access if needed
 
-    - name: Git Submodule Update
+    - name: Update Git Submodules
       run: |
         git pull --recurse-submodules
         git submodule update --remote --recursive
 
-    - name: Commit update
+    - name: Commit Update
       run: |
         git config --global user.name 'Git bot'
         git config --global user.email 'bot@noreply.github.com'
         git remote set-url origin https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}
         git commit -am "Auto updated submodule references" && git push || echo "No changes to commit"
 
-    - name: Install dependencies
+    - name: Install Package Dependencies
       run: sudo apt-get update && sudo apt-get install -y catch2
 
     - name: Configure CMake
@@ -41,11 +41,7 @@ jobs:
 
     - name: Build
       run: cmake --build ${{github.workspace}}/build --config ${{env.BUILD_TYPE}}
-
-    - name: Build Information
-      working-directory: ${{github.workspace}}/build
-      run: ls -R | sed -e 's/:$//' -e 's/[^-][^\/]*\//--/g' -e 's/^/   /' -e 's/-/|/' | grep -v '/$'
     
     - name: Test
       working-directory: ${{github.workspace}}/build
-      run: ./code-grader-tests
+      run: ./code-grader-tests && echo "All Tests Complete."
