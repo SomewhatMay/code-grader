@@ -1,3 +1,14 @@
+/**
+ * @file string-utils.h
+ * @author @SomewhatMay
+ * @author Evan Teran (credit: https://stackoverflow.com/a/217605/13065801)
+ * @brief Utility functions for dealing with strings.
+ * @version 0.1
+ * @date 2024-12-21
+ *
+ * @copyright Copyright (c) 2024
+ */
+
 #include <algorithm>
 #include <cctype>
 #include <locale>
@@ -41,4 +52,6 @@ std::string shorten_line(const std::string &line, const int &length) {
   return short_ver;
 }
 
-std::string shorten_line(const std::string &line) { return shorten_line(line, 32); }
+std::string shorten_line(const std::string &line) {
+  return shorten_line(line, 32);
+}

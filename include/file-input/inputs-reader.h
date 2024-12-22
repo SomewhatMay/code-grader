@@ -5,11 +5,13 @@
 #include <vector>
 #include <zeus/expected.hpp>
 
-// fio --> fileIO
+/**
+ * @brief FileIO namespace for dealing with everything files related.
+ */
 namespace fio {
 /**
- * Contain the format of a test case as defined
- * in the question files.
+ * @brief The structure of each test case in each question file in a c++
+ * usable format.
  */
 struct test_case {
   std::string title;
@@ -17,29 +19,26 @@ struct test_case {
   std::string inputs;
   std::string outputs;
 
-  std::string stringify() {
+  /**
+   * @return std::string a readable format of this object.
+   */
+  std::string to_string() {
     return "object<test_case>\nTitle: " + title + "\nDesc: " + description +
            "\nInputs: " + inputs + "\nOutputs" + outputs + "\n";
   }
 };
 
 /**
- * Return a vector of test cases in the question with name
- * `question_id`.
+ * @brief Parse, read and return a vector of test cases as test_case objects in
+ * question question_id.
  *
- * This function does not throw. If the test case file is malformed
- * and cannot be parsed, it will return an empty vector and output
- * the .what() in the stdout.
+ * @note if any test cases are malformed, return default (uninitialized)
+ * test_case objects instead, and output the corresponding error information in
+ * the std::cerr.
+ *
+ * @param question_id the question to parse and read from.
+ * @return std::vector<test_case> the test cases as defined in the given
+ * question.
  */
 std::vector<test_case> get_test_cases(const std::string& question_id);
 }  // namespace fio
-
-namespace fio_internal {
-nlohmann::json read_questions_file(const std::string& question_id);
-
-zeus::expected<std::string, std::string> parse_io(const nlohmann::json& raw);
-
-fio::test_case parse_test_case(const nlohmann::json& entry);
-
-std::vector<fio::test_case> parse_test_cases(const nlohmann::json& data);
-}  // namespace fio_internal

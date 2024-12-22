@@ -1,8 +1,9 @@
+#include <file-input/file-retriever.h>
+
 #include <iostream>
 #include <string>
 #include <vector>
 
-#include "file-retriever.h"
 #include "globals.h"
 
 int main() {
