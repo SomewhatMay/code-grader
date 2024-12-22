@@ -6,7 +6,7 @@
         "outputs": "10\n18"
     },
     {
-        "title": "Negative numbers",
+        "title": "Non-positive Numbers",
         "description": "Try something a bit more spicy",
         "inputs": ["4", "0", "-1", "-10", "-2"],
         "outputs": ["-13", "0"]
