@@ -9,11 +9,6 @@
 
 using json = nlohmann::json;
 
-namespace fio {
-std::vector<test_case> get_test_cases(const std::string& question_id) {};
-
-}  // namespace fio
-
 namespace fio::internal {
 json read_questions_file(const std::string& question_id) {
   std::string total_path = std::string(globals::QUESTIONS_PATH) + question_id;
@@ -97,3 +92,12 @@ std::vector<fio::test_case> parse_test_cases(const json& data) {
   return test_cases;
 }
 }  // namespace fio::internal
+
+namespace fio {
+std::vector<test_case> get_test_cases(const std::string& question_id) {
+  json question_data = internal::read_questions_file(question_id);
+
+  return internal::parse_test_cases(question_data);
+};
+
+}  // namespace fio

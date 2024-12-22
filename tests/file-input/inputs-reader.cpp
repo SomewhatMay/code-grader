@@ -23,7 +23,7 @@ using json = nlohmann::json;
  * project!
  */
 namespace {
-TEST(GetTestCases, NonexistantQuestionId) {
+TEST(GetTestCases, NonexistentQuestionId) {
   std::vector<fio::test_case> result =
       fio::get_test_cases("invalid-question.json");
 
@@ -40,13 +40,13 @@ TEST(GetTestCases, ExistantFile) {
 
   EXPECT_EQ(result[0].title, "Natural Numbers");
   EXPECT_EQ(result[0].description, "Regular test for some numbers");
-  EXPECT_EQ(result[0].inputs, "\n3\n6\n1");
-  EXPECT_EQ(result[0].outputs, "0\n18");
+  EXPECT_EQ(result[0].inputs, "3\n3\n6\n1");
+  EXPECT_EQ(result[0].outputs, "10\n18");
 
-  EXPECT_EQ(result[0].title, "Non-positive Numbers");
-  EXPECT_EQ(result[0].description, "Try something a bit more spicy");
-  EXPECT_EQ(result[0].inputs, "\n4\n0\n-1\n-10\n-2");
-  EXPECT_EQ(result[0].outputs, "-13\n0");
+  EXPECT_EQ(result[1].title, "Non-positive Numbers");
+  EXPECT_EQ(result[1].description, "Try something a bit more spicy");
+  EXPECT_EQ(result[1].inputs, "4\n0\n-1\n-10\n-2");
+  EXPECT_EQ(result[1].outputs, "-13\n0");
 }
 }  // namespace
 
@@ -82,7 +82,7 @@ TEST(ReadQuestionsFile, FileExists) {
         "outputs": "10\n18"
     },
     {
-        "title": "Non-positive",
+        "title": "Non-positive Numbers",
         "description": "Try something a bit more spicy",
         "inputs": ["4", "0", "-1", "-10", "-2"],
         "outputs": ["-13", "0"]
