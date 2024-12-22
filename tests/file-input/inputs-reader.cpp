@@ -87,9 +87,44 @@ TEST(ParseIO, ArrayedNumerics) {
 }
 }  // namespace
 
-// parse_test_cas()
+// parse_test_case()
 namespace {
-TEST(ParseTestCase, EmptyContents) {}
+TEST(ParseTestCase, EmptyJson) {
+  EXPECT_THROW(
+      {
+        fio::internal::parse_test_case(json::parse(R"({
+    })"));
+      },
+      json::out_of_range);
+}
+
+TEST(ParseTestCase, EmptyData) {
+  fio::test_case data = fio::internal::parse_test_case(json::parse(R"({
+    "title": "",
+    "description": "",
+    "inputs": "",
+    "outputs": ""
+  })"));
+
+  EXPECT_EQ(data.title, "");
+  EXPECT_EQ(data.description, "");
+  EXPECT_EQ(data.inputs, "");
+  EXPECT_EQ(data.outputs, "");
+}
+
+TEST(ParseTestCase, RegularData) {
+  fio::test_case data = fio::internal::parse_test_case(json::parse(R"({
+    "title": "This is a title!",
+    "description": "This is a description!",
+    "inputs": "1\n3.14\n2.71",
+    "outputs": [10, 12.0, "Hello, there!"]
+  })"));
+
+  EXPECT_EQ(data.title, "This is a title!");
+  EXPECT_EQ(data.description, "This is a description!");
+  EXPECT_EQ(data.inputs, "1\n3.14\n2.71");
+  EXPECT_EQ(data.outputs, "10\n12.0\nHello, there!");
+}
 }  // namespace
 
 // parse_test_cases()
