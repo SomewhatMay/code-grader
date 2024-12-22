@@ -10,7 +10,7 @@
 using json = nlohmann::json;
 
 namespace fio {
-std::vector<test_case> get_test_cases(const std::string& question_id);
+std::vector<test_case> get_test_cases(const std::string& question_id) {};
 
 }  // namespace fio
 

@@ -17,10 +17,43 @@ using namespace nlohmann::literals;
 using json = nlohmann::json;
 // using namespace fio;
 
+// get_test_cases();
+/**
+ * @note Ensure that you have resources/questions/magic-translator.json in your
+ * project!
+ */
+namespace {
+TEST(GetTestCases, NonexistantQuestionId) {
+  std::vector<fio::test_case> result =
+      fio::get_test_cases("invalid-question.json");
+
+  EXPECT_TRUE(result.empty()) << result.size();
+}
+
+TEST(GetTestCases, ExistantFile) {
+  std::vector<fio::test_case> result =
+      fio::get_test_cases("magic-translator.json");
+
+  ASSERT_TRUE(result.size() == 2)
+      << "Ensure you have the unmodified version of the "
+         "resources/questions/magic-translator.json file in your project.";
+
+  EXPECT_EQ(result[0].title, "Natural Numbers");
+  EXPECT_EQ(result[0].description, "Regular test for some numbers");
+  EXPECT_EQ(result[0].inputs, "\n3\n6\n1");
+  EXPECT_EQ(result[0].outputs, "0\n18");
+
+  EXPECT_EQ(result[0].title, "Non-positive Numbers");
+  EXPECT_EQ(result[0].description, "Try something a bit more spicy");
+  EXPECT_EQ(result[0].inputs, "\n4\n0\n-1\n-10\n-2");
+  EXPECT_EQ(result[0].outputs, "-13\n0");
+}
+}  // namespace
+
 // read_questions_file()
 namespace {
 TEST(ReadQuestionsFile, NonexistantFile) {
-  std::string invalid_question_id = "invalid_question.json";
+  std::string invalid_question_id = "invalid-question.json";
 
   json result = fio::internal::read_questions_file(invalid_question_id);
 
@@ -32,7 +65,6 @@ TEST(ReadQuestionsFile, NonexistantFile) {
 /**
  * @note Ensure that you have resources/questions/magic-translator.json in your
  * project!
- *
  */
 TEST(ReadQuestionsFile, FileExists) {
   json result = fio::internal::read_questions_file("magic-translator.json");
@@ -50,7 +82,7 @@ TEST(ReadQuestionsFile, FileExists) {
         "outputs": "10\n18"
     },
     {
-        "title": "Negative numbers",
+        "title": "Non-positive",
         "description": "Try something a bit more spicy",
         "inputs": ["4", "0", "-1", "-10", "-2"],
         "outputs": ["-13", "0"]
