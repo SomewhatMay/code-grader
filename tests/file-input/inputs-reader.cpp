@@ -1,4 +1,7 @@
-#include <file-input/inputs-reader.h>
+#define TESTING
+
+#include <file-input/inputs-reader-internal.hpp>
+// #include <file-input/inputs-reader.h>
 
 #include <nlohmann/json.hpp>
 #include <string>

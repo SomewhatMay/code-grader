@@ -1,7 +1,7 @@
 // #include <file-input/inputs-reader.h>
 #include <globals.h>
 
-#include <file-inupt/inputs-reader-internal.hpp>
+#include <file-input/inputs-reader-internal.hpp>
 #include <fstream>
 #include <iostream>
 #include <string>

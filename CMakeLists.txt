@@ -31,6 +31,8 @@ if (ENABLE_TESTS)
 		${CMAKE_SOURCE_DIR}/tests
 	)
 
+	target_compile_definitions(code-grader-tests PRIVATE TESTING)
+
 	# Link Google Test
 	target_link_libraries(
 		code-grader-tests
@@ -47,7 +49,6 @@ else()
 	add_executable(
 		code-grader
 		src/main.cpp
-		src/file-input/parser.cpp
 		src/file-input/file-retriever.cpp
 	)
 
