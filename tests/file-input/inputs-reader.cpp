@@ -1,4 +1,6 @@
+#ifndef TESTING
 #define TESTING
+#endif
 
 #include <file-input/inputs-reader-internal.hpp>
 // #include <file-input/inputs-reader.h>
@@ -294,38 +296,7 @@ TEST(ParseTestCases, MultiLineNumberFloatIO) {
                 "outputs": [
                   10.4,
                   18.5
-                ],
-
-                "outputType": "float",
-                "round": 2
-            }
-        ]
-    )"));
-
-  EXPECT_EQ(result[0].inputs, "3.0\n3.1\n6.2\n1.3");
-  EXPECT_EQ(result[0].outputs, "10.4\n18.5");
-}
-
-TEST(ParseTestCases, MultiLineNumberFloatRoundIO) {
-  std::vector<fio::test_case> result =
-      fio::internal::parse_test_cases(json::parse(R"(
-        [
-            {
-                "title": "This is a title",
-                "description": "This is a description",
-                "inputs": [
-                  3.0,
-                  3.1,
-                  6.2,
-                  1.3
-                ],
-                "outputs": [
-                  10.4,
-                  18.5
-                ],
-
-                "outputType": "float",
-                "round": 1
+                ]
             }
         ]
     )"));

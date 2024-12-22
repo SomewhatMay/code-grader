@@ -8,7 +8,7 @@ using json = nlohmann::json;
 TEST(JsonLib, readArr) {
   std::cout << "Current directory: " << std::filesystem::current_path() << "\n";
 
-  std::ifstream f("./tests/file-input/test-arr.json");
+  std::ifstream f("./resources/other/test-arr.json");
   ASSERT_FALSE(!f) << "File could not be loaded\n";
 
   json data = json::parse(f);  // will throw if there is a parse error
@@ -21,7 +21,7 @@ TEST(JsonLib, readArr) {
 }
 
 TEST(JsonLib, readObj) {
-  std::ifstream f("./tests/file-input/test-obj.json");
+  std::ifstream f("./resources/other/test-obj.json");
   ASSERT_FALSE(!f) << "File could not be loaded\n";
 
   json data = json::parse(f);

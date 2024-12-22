@@ -19,6 +19,8 @@ struct test_case {
   std::string inputs;
   std::string outputs;
 
+  test_case() : title(""), description(""), inputs(""), outputs("") {}
+
   /**
    * @return std::string a readable format of this object.
    */
