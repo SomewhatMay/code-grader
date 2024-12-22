@@ -19,7 +19,7 @@ json read_questions_file(const std::string& question_id) {
   std::string total_path = std::string(globals::QUESTIONS_PATH) + question_id;
   std::ifstream questions_file(total_path);
 
-  if (questions_file) {
+  if (!questions_file) {
     std::cerr << "Unable to open questions file '" << total_path << "'\n";
     return json::array({});
   }

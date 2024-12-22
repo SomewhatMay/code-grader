@@ -3,6 +3,8 @@
 #include <file-input/inputs-reader-internal.hpp>
 // #include <file-input/inputs-reader.h>
 
+#include <globals.h>
+
 #include <nlohmann/json.hpp>
 #include <string>
 #include <vector>
@@ -14,6 +16,49 @@
 using namespace nlohmann::literals;
 using json = nlohmann::json;
 // using namespace fio;
+
+// read_questions_file()
+namespace {
+TEST(ReadQuestionsFile, NonexistantFile) {
+  std::string invalid_question_id = "invalid_question.json";
+
+  json result = fio::internal::read_questions_file(invalid_question_id);
+
+  // Test that the result is an empty array when the file can't be opened
+  ASSERT_TRUE(result.is_array());
+  ASSERT_TRUE(result.empty());
+}
+
+/**
+ * @note Ensure that you have resources/questions/magic-translator.json in your
+ * project!
+ *
+ */
+TEST(ReadQuestionsFile, FileExists) {
+  json result = fio::internal::read_questions_file("magic-translator.json");
+
+  ASSERT_TRUE(result.is_array());
+  ASSERT_FALSE(result.empty())
+      << "Ensure you have resources/questions/magic-translator.json in your "
+         "project to continue testing!\n";
+
+  EXPECT_EQ(result, json::parse(R"([
+    {
+        "title": "Natural Numbers",
+        "description": "Regular test for some numbers",
+        "inputs": "3\n3\n6\n1",
+        "outputs": "10\n18"
+    },
+    {
+        "title": "Negative numbers",
+        "description": "Try something a bit more spicy",
+        "inputs": ["4", "0", "-1", "-10", "-2"],
+        "outputs": ["-13", "0"]
+    }
+])")) << "Ensure that you have the original and unmodified version of "
+         "resources/questions/magic-translator.json in your project.";
+}
+}  // namespace
 
 // parse_io()
 namespace {
