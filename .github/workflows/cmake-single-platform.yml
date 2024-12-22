@@ -18,6 +18,9 @@ jobs:
       with:
         submodules: true  # Automatically handles token for access if needed
 
+    - name: Setup Environment
+      run: cp ${{github.workspace}}/resources ${{github.workspace}}/build/resources && cd ${{github.workspace}}/build/resources && ls -al
+
     - name: Git Submodule Update
       run: |
         git pull --recurse-submodules
