@@ -18,9 +18,6 @@ jobs:
       with:
         submodules: true  # Automatically handles token for access if needed
 
-    - name: Setup Environment
-      run: cp -r ${{github.workspace}}/resources ${{github.workspace}}/build/resources
-
     - name: Git Submodule Update
       run: |
         git pull --recurse-submodules
@@ -38,6 +35,9 @@ jobs:
 
     - name: Configure CMake
       run: cmake -DENABLE_TESTS=ON -B ${{github.workspace}}/build -DCMAKE_BUILD_TYPE=${{env.BUILD_TYPE}}
+
+    - name: Set Up Resources
+      run: cp -r ${{github.workspace}}/resources ${{github.workspace}}/build/resources
 
     - name: Build
       run: cmake --build ${{github.workspace}}/build --config ${{env.BUILD_TYPE}}
