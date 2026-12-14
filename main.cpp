@@ -17,7 +17,7 @@ void get_inputs_outputs(const string &question_folder_path, vector<string> *inpu
 const string QUESTIONS_PATH = "./questions/";
 const string PROGRAM_NAME = "program.cpp";
 
-int main(void) {
+int main() {
 	// Get Question Name
 	vector<string> questions;
 	get_questions(&questions);
@@ -26,6 +26,7 @@ int main(void) {
 	get_question_name(&question_name, &questions);
 	const string QUESTION_FOLDER_PATH = QUESTIONS_PATH + question_name;
 
+	// inputs and outputs
 	vector<string> inputs, outputs;
 	get_inputs_outputs(QUESTION_FOLDER_PATH, &inputs, &outputs);
 
